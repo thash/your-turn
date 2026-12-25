@@ -1,0 +1,41 @@
+{
+  "name": "your-turn",
+  "description": "A pane beside the chat listing the sessions that wait on you, with what each one needs next",
+  "author": {
+    "name": "Takuya Hashimoto",
+    "url": "https://github.com/thash"
+  },
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/thash/your-turn",
+  "repository": "https://github.com/thash/your-turn",
+  "keywords": [
+    "pane",
+    "sessions",
+    "desktop"
+  ],
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "language": {
+      "type": "string",
+      "title": "Language",
+      "description": "The language of the pane's labels and of the prompts the model reads: en (English) or ja (Japanese). The model writes each next action in the language of the conversation either way. The first time you switch, every session is asked about once in the new language; switching back asks nothing again.",
+      "options": [
+        "en",
+        "ja"
+      ],
+      "default": "en"
+    },
+    "inferModel": {
+      "type": "string",
+      "title": "Model that infers the next action",
+      "description": "A model id or alias (haiku) that reads each session's recent transcript and says what you should do next; empty turns the inference off. Changing it asks every session again.",
+      "default": "claude-opus-5-5"
+    },
+    "autoOpen": {
+      "type": "boolean",
+      "title": "Open the pane at session start",
+      "description": "Open the Your turn pane when a session starts; closing it by hand keeps it closed until /your-turn",
+      "default": true
+    }
+  }
+}
